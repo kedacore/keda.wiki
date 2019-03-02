@@ -1,3 +1,3 @@
 Welcome to the Kore wiki!
 
-* Kore 'minimum vialble' scenarios
+* [Kore release criteria](https://github.com/Azure/Kore/wiki/Release-criteria)
