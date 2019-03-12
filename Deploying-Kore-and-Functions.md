@@ -8,6 +8,9 @@ Currently only azure queue triggers work. For a list of current working scalers 
 
 ## Pre-requisits:
 You'll need func cli from here: 
+* [Windows](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.win-x64.2.4.483.zip)
+* [Linux](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.linux-x64.2.4.483.zip)
+* [Mac](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.osx-x64.2.4.483.zip)
 
 ## 1. Create kubernetes cluster:
 
