@@ -1,0 +1,85 @@
+To test out this project you need 3 steps:
+
+#### 1. Create a kubernetes cluster
+#### 2. Deploy Kore
+#### 3. Deploy Azure Functions container to your cluster
+
+Currently only azure queue triggers work. For a list of current working scalers check the scalers folder https://github.com/Azure/Kore/tree/master/pkg/scalers
+
+## Pre-requisits:
+You'll need func cli from here: 
+
+## 1. Create kubernetes cluster:
+
+You can use `minikube`, `aks`, or `gke`. All of them should work as long as you have RBAC enabled and `kubectl` logged in.
+
+## 2. Deploy Kore:
+There are 2 ways to deploy:
+
+#### 2.1 Using `func` (less configurable)
+
+```bash
+func kubernetes install-kore --disableTLSVerification
+```
+This should create the following resources
+```bash
+# customresourcedefinition.apiextensions.k8s.io/scaledobjects.kore.k8s.io created
+# serviceaccount/kore-service-account created
+# clusterrolebinding.rbac.authorization.k8s.io/kore-cluster-role-binding created
+# deployment.apps/kore-deployment created
+```
+
+#### 2.2 Using `helm`, kubernetes package manager (more configurable)
+1. Install [helm](https://helm.sh/docs/using_helm/)
+2. Login Azure Container Registry using
+
+```bash
+az login --service-principal -u b514b60c-68cc-4f12-b361-3858878b2479 -p "4jX5vkPTSrUQ96UBbU/B7CQrBoJwT62WSs5WfZtFbB8=" --tenant 72f988bf-86f1-41af-91ab-2d7cd011db47
+az acr helm repo add -n projectkore
+```
+
+3. Install `helm` chart
+```bash
+# Update helm repo
+helm repo update
+
+# Install kore-edge chart
+helm install projectkore/kore-edge --devel --set disableTLSVerification=true
+```
+
+## 3. Deploy Azure Functions container to your cluster
+
+You'll need:
+- A working functions project with a queue trigger and `local.settings.json` pointing to the right storage account
+- a `Dockerfile` for your project. You can add one to an existing project using `func init . --docker-only`
+- **If** you already have a docker image built, you can do:
+```bash
+func kubernetes deploy --name {deployment-name} --image-name {image-name}
+# or to get the deployment files add --dry-run
+func kubernetes deploy --name {deployment-name} --image-name {image-name} --dry-run --output yaml
+```
+
+- **Else if** you want to build and deploy use 
+```bash
+func kubernetes deploy --name {deployment-name} --registry {regitery-name}
+# --registry should be full registry name if private. e.g: myacr.azurecr.io
+#            or your username if dockerhub. 
+```
+
+## 4. Remove kore
+
+- `func` creates the deployment in a `azure-functions` namespace. You can clean up that by deleting the namespace
+```bash
+kubectl delete namespace azure-functions
+```
+- To delete Kore itself:
+
+```bash
+func kubernetes remove-kore
+```
+
+or
+
+```bash
+helm delete {release-name}
+```
