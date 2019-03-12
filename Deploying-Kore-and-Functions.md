@@ -6,6 +6,16 @@ To test out this project you need 3 steps:
 
 Currently only azure queue triggers work. For a list of current working scalers check the scalers folder https://github.com/Azure/Kore/tree/master/pkg/scalers
 
+Assuming you have all things setup all you will need is:
+```bash
+# Install Kore
+func kubernetes install-kore --disableTLSVerification
+# Deploy your function
+func kubernetes deploy --name {deployment-name} --image-name {image-name}
+```
+
+More details are below.
+
 ## Pre-requisits:
 You'll need func cli from here: 
 * [Windows](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.win-x64.2.4.483.zip)
