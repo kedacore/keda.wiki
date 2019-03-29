@@ -60,9 +60,11 @@ helm repo update
 helm install projectkore/kore-edge --devel --set disableTLSVerification=true
 ```
 If you encounter an error "no available release name found" when running the helm install, delete the tiller deployment and try this from here https://github.com/helm/helm/issues/3055
-$ kubectl create serviceaccount --namespace kube-system tiller
-$ kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
-$ helm init --service-account tiller
+```bash
+kubectl create serviceaccount --namespace kube-system tiller
+kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
+helm init --service-account tiller
+```
 
 ## 3. Deploy Azure Functions container to your cluster
 
