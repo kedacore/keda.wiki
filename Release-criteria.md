@@ -38,6 +38,6 @@ The following scenarios should work or be documented before we make a release
 ## OpenShift 4 Path
 
 * Operator capable to install Azure Functions in OpenShift available in OperatorHub.io
-- Need to define if this is 1 or 2 Operators and how the user experience is going to look like.
+  * Need to define if this is 1 or 2 Operators and how the user experience is going to look like.
 
 
