@@ -35,7 +35,9 @@ The following scenarios should work or be documented before we make a release
 * Scale controller will drive scale to n as event rate increases
 * User can look at scale controller / scaler logs to observe scaling decisions
 
+## OpenShift 4 Path
 
-## Open Shift 4 Path
+* Operator capable to install Azure Functions in OpenShift available in OperatorHub.io
+- Need to define if this is 1 or 2 Operators and how the user experience is going to look like.
 
-? Is this any different than any of the ones above? Any additional configuration required?
+
