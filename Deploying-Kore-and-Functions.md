@@ -9,7 +9,7 @@ Currently only azure queue triggers work. For a list of current working scalers 
 Assuming you have all things setup all you will need is:
 ```bash
 # Install Kore
-func kubernetes install-kore --disableTLSVerification
+func kubernetes install-kore
 # Deploy your function
 func kubernetes deploy --name {deployment-name} --image-name {image-name}
 ```
@@ -32,7 +32,7 @@ There are 2 ways to deploy:
 #### 2.1 Using `func` (less configurable)
 
 ```bash
-func kubernetes install-kore --disableTLSVerification
+func kubernetes install-kore
 ```
 This should create the following resources
 ```bash
@@ -57,7 +57,7 @@ az acr helm repo add -n projectkore
 helm repo update
 
 # Install kore-edge chart
-helm install projectkore/kore-edge --devel --set disableTLSVerification=true
+helm install projectkore/kore-edge --devel
 ```
 If you encounter an error "no available release name found" when running the helm install, delete the tiller deployment and try this from here https://github.com/helm/helm/issues/3055
 ```bash
