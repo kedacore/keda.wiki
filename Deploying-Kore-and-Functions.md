@@ -17,7 +17,7 @@ func kubernetes deploy --name {deployment-name} --image-name {image-name}
 
 More details are below.
 
-## Prerequisites:
+## 0. Prerequisites:
 ### 1. CLI 
 You'll need func cli from here: 
 * [Windows](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.win-x64.2.4.483.zip)
@@ -31,6 +31,7 @@ You'll need to install Docker tools locally as well. Get them here: https://docs
 ## 1. Create kubernetes cluster:
 
 You can use `minikube`, `aks`, or `gke`. All of them should work as long as you have RBAC enabled and `kubectl` logged in.
+For AKS you can follow directions here: https://docs.microsoft.com/en-us/azure/aks/kubernetes-walkthrough-portal (till the section of Connect to the Cluster)
 
 ## 2. Deploy Kore:
 There are 2 ways to deploy:
@@ -86,7 +87,7 @@ func kubernetes deploy --name {deployment-name} --image-name {image-name} --dry-
 
 - **Else if** you want to build and deploy use 
 ```bash
-func kubernetes deploy --name {deployment-name} --registry {regitery-name}
+func kubernetes deploy --name {deployment-name} --registry {registry-name}
 # --registry should be full registry name if private. e.g: myacr.azurecr.io
 #            or your username if dockerhub. 
 ```
