@@ -10,7 +10,7 @@ Currently only azure queue triggers work. For a list of current working scalers 
 Assuming you have all things setup all you will need is:
 ```bash
 # Install Kore
-func kubernetes install-kore
+func kubernetes install
 # Deploy your function
 func kubernetes deploy --name {deployment-name} --image-name {image-name}
 ```
@@ -20,9 +20,9 @@ More details are below.
 ## 0. Prerequisites:
 ### 1. CLI 
 You'll need func cli from here: 
-* [Windows](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.win-x64.2.4.483.zip)
-* [Linux](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.linux-x64.2.4.483.zip)
-* [Mac](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.osx-x64.2.4.483.zip)
+* [Windows](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.win-x64.2.6.1.zip)
+* [Linux](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.linux-x64.2.6.1.zip)
+* [Mac](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.osx-x64.2.6.1.zip)
 ### 2. Docker
 You'll need to install Docker tools locally as well. Get them here: https://docs.docker.com/install/
 ### 3. [Az CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest)
@@ -39,7 +39,7 @@ There are 2 ways to deploy:
 #### 2.1 Using `func` (less configurable) (!!!Note this is currently not working - use 2.2 the Helm version)
 
 ```bash
-func kubernetes install-kore
+func kubernetes install
 ```
 This should create the following resources
 ```bash
