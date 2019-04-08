@@ -1,5 +1,6 @@
-To test out this project you need 3 steps:
+To test out this project you need the following steps:
 
+#### 0. Install Prerequisites
 #### 1. Create a kubernetes cluster
 #### 2. Deploy Kore
 #### 3. Deploy Azure Functions container to your cluster
@@ -24,6 +25,8 @@ You'll need func cli from here:
 * [Mac](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.osx-x64.2.4.483.zip)
 ### 2. Docker
 You'll need to install Docker tools locally as well. Get them here: https://docs.docker.com/install/
+### 3. [Az CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest)
+
 
 ## 1. Create kubernetes cluster:
 
