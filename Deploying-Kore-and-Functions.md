@@ -35,7 +35,7 @@ You can use `minikube`, `aks`, or `gke`. All of them should work as long as you 
 ## 2. Deploy Kore:
 There are 2 ways to deploy:
 
-#### 2.1 Using `func` (less configurable)
+#### 2.1 Using `func` (less configurable) (!!!Note this is currently not working)
 
 ```bash
 func kubernetes install-kore
