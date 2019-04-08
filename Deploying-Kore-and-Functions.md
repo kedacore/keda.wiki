@@ -16,13 +16,13 @@ func kubernetes deploy --name {deployment-name} --image-name {image-name}
 
 More details are below.
 
-## Pre-requisits:
-#CLI 
+## Prerequisites:
+###CLI 
 You'll need func cli from here: 
 * [Windows](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.win-x64.2.4.483.zip)
 * [Linux](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.linux-x64.2.4.483.zip)
 * [Mac](https://ahmelsayed.blob.core.windows.net/public/azure-functions-core-tools/Azure.Functions.Cli.osx-x64.2.4.483.zip)
-
+###Docker
 
 ## 1. Create kubernetes cluster:
 
