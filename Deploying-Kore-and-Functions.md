@@ -90,8 +90,9 @@ func kubernetes deploy --name {deployment-name} --image-name {image-name} --dry-
 - **Else if** you want to build and deploy use 
 ```bash
 func kubernetes deploy --name {deployment-name} --registry {registry-name}
-# --registry should be full registry name if private. e.g: myacr.azurecr.io
-#            or your username if dockerhub. 
+# --registry should be full registry name if private. e.g: myacr.azurecr.io for ACR;
+#            or your username if dockerhub. (for dockerhub make sure to login to docker using docker login first)
+#  
 ```
 
 ## 4. Remove kore
