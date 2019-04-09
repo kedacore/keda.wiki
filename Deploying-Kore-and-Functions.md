@@ -75,6 +75,8 @@ helm init --service-account tiller
 
 ## 3. Deploy Azure Functions container to your cluster
 Note: Only Python and NodeJS functions with the Azure Queue trigger work currently.
+***
+
 
 You'll need:
 - A working functions project with a queue trigger and `local.settings.json` pointing to the right storage account
