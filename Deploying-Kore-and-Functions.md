@@ -51,20 +51,16 @@ This should create the following resources
 
 #### 2.2 Using `helm`, kubernetes package manager (more configurable)
 1. Install [helm](https://helm.sh/docs/using_helm/)
-2. Login Azure Container Registry using
-
+2. Install `helm` chart
 ```bash
-az login --service-principal -u b514b60c-68cc-4f12-b361-3858878b2479 -p "4jX5vkPTSrUQ96UBbU/B7CQrBoJwT62WSs5WfZtFbB8=" --tenant 72f988bf-86f1-41af-91ab-2d7cd011db47
-az acr helm repo add -n projectkore
-```
+# Add helm repo
+helm repo add projectkore https://projectkore.blob.core.windows.net/helm
 
-3. Install `helm` chart
-```bash
 # Update helm repo
 helm repo update
 
 # Install kore-edge chart
-helm install projectkore/kore-edge --devel
+helm install projectkore/kore-edge --devel --set logLevel=debug
 ```
 If you encounter an error "no available release name found" when running the helm install, delete the tiller deployment by runnning "helm reset --force" and try this from here https://github.com/helm/helm/issues/3055
 ```bash
