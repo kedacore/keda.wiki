@@ -36,7 +36,7 @@ For AKS you can follow directions here: https://docs.microsoft.com/en-us/azure/a
 ## 2. Deploy Kore:
 There are 2 ways to deploy:
 
-#### 2.1 Using `func` (less configurable) (!!!Note this is currently not working - use 2.2 the Helm version)
+#### 2.1 Using `func` (less configurable)
 
 ```bash
 func kubernetes install
