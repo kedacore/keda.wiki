@@ -1,1 +1,0 @@
-This is an end to end example of using Kore with AKS and Azure Functions 
