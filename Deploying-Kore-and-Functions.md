@@ -76,8 +76,7 @@ helm init --service-account tiller
 | --- |
 
 You'll need:
-- A working functions project with an Azure Queue trigger and `local.settings.json` pointing to the right storage account
-
+- A working functions project with an Azure Queue trigger and `local.settings.json` pointing to the right storage account.
 These are the pages for [Python](https://docs.microsoft.com/en-us/azure/azure-functions/functions-create-first-function-python)/[Node.js](https://docs.microsoft.com/en-us/azure/azure-functions/functions-reference-node)
 
 - a `Dockerfile` for your project. You can add one to an existing project using `func init . --docker-only`
@@ -96,7 +95,9 @@ func kubernetes deploy --name {deployment-name} --registry {registry-name}
 #  
 ```
 #### 3.2 Deploy Function containers directly using YAML files
+You can also deploy the [Function containers](https://docs.microsoft.com/en-us/azure/azure-functions/functions-create-function-linux-custom-image) directly to your k8s cluster.
 
+kubectl apply -f <yaml file>
 
 ## 4. Remove kore
 
