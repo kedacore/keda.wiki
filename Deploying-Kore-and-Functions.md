@@ -77,9 +77,9 @@ helm init --service-account tiller
 
 You'll need:
 - A working functions project with an Azure Queue trigger and `local.settings.json` pointing to the right storage account
-- These are the starting examples for Python/Node.js
-https://docs.microsoft.com/en-us/azure/azure-functions/functions-create-first-function-python
-https://docs.microsoft.com/en-us/azure/azure-functions/functions-reference-node
+
+These are the pages for [Python](https://docs.microsoft.com/en-us/azure/azure-functions/functions-create-first-function-python)/[Node.js](https://docs.microsoft.com/en-us/azure/azure-functions/functions-reference-node)
+
 - a `Dockerfile` for your project. You can add one to an existing project using `func init . --docker-only`
 - **If** you already have a docker image built, you can do:
 ```bash
