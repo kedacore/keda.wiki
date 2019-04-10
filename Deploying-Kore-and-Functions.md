@@ -31,6 +31,7 @@ You'll need to install Docker tools locally as well. Get them here: https://docs
 ## 1. Create kubernetes cluster:
 
 You can use `minikube`, `aks`, or `gke`. All of them should work as long as you have RBAC enabled and `kubectl` logged in.
+
 For AKS you can follow directions here: https://docs.microsoft.com/en-us/azure/aks/kubernetes-walkthrough-portal (till the section of Connect to the Cluster)
 
 ## 2. Deploy Kore:
