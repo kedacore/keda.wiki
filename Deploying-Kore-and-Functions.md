@@ -71,7 +71,8 @@ helm init --service-account tiller
 ```
 
 ## 3. Deploy Azure Functions container to your cluster
-| Only Python and NodeJS functions with the Azure Queue trigger work currently |
+#### 3.1. Deploy Functions using func tooling
+| Only Python and Node.js functions with the Azure Queue trigger work currently with the automatic tooling|
 | --- |
 
 You'll need:
@@ -91,6 +92,8 @@ func kubernetes deploy --name {deployment-name} --registry {registry-name}
 #            or your username if dockerhub. (for dockerhub make sure to login to docker using docker login first)
 #  
 ```
+#### 3.2 Deploy Function containers directly using YAML files
+
 
 ## 4. Remove kore
 
