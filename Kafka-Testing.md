@@ -1,4 +1,4 @@
-## Kubernetes
+## Deploy Kafka to your Kubernetes cluster
 
 The sample application can be deployed to a Kubernetes cluster. We will be using [Confluent's Kafka Helm Chart](https://docs.confluent.io/current/installation/installing_cp/cp-helm-charts/docs/index.html).
 
@@ -26,3 +26,6 @@ mykafka-cp-zookeeper-0                    2/2     Running   0          10m
 mykafka-cp-zookeeper-1                    2/2     Running   0          9m9s
 mykafka-cp-zookeeper-2                    2/2     Running   0          8m16s
 ```
+## Deploy your function app to the kubernetes cluster
+
+## Test
