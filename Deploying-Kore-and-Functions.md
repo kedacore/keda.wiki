@@ -26,6 +26,7 @@ You'll need func cli from here:
 ### 2. Docker
 You'll need to install Docker tools locally as well. Get them here: https://docs.docker.com/install/
 ### 3. [Az CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest)
+### 4. [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/) 
 
 
 ## 1. Create kubernetes cluster:
