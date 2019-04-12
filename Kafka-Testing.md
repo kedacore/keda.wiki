@@ -27,6 +27,9 @@ NAME                                      READY   STATUS    RESTARTS   AGE
 [nameOfKafkaCluster]-cp-zookeeper-1                    2/2     Running   0          9m9s
 [nameOfKafkaCluster]-cp-zookeeper-2                    2/2     Running   0          8m16s
 ```
+## Set up Kore on your cluster
+Follow steps 1 and 2 from here: https://github.com/Azure/Kore/wiki/Deploying-Kore-and-Functions 
+
 ## Deploy your function app to the Kubernetes cluster
 
 ## Test
