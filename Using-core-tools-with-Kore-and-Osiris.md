@@ -51,26 +51,32 @@ Usage: func kubernetes [context] <action> [-/--options]
 Actions:
 install  Install Kore (non-http scale to zero) and Osiris (http scale to zero) in the kubernetes cluster from kubectl config
     --namespace Kubernetes namespace to deploy to. Default: default
-    --kore-only Install Kore only. By default both kore (non-http scale to zero) and osiris (http scale to zero) are in
-                stalled
+    --kore-only Install Kore only. By default both kore (non-http scale to zero) and
+                 osiris (http scale to zero) are installed
     --dry-run   Show the deployment template
 
 deploy
-    --name             The name used for the deployment and other artifacts in kubernetes
-    --image-name       Image to use for the pod deployment and to read functions from
-    --registry         When set, a docker build is run and an image is pused to that registry/name. This is mutually ex
-                       clusive with --image-name. For docker hub, use username.
+    --name             The name used for the deployment and other artifacts in kuber
+                       netes
+    --image-name                              Image to use for the pod deployment and to read functions from
+    --registry         When set, a docker build is run and an image is pused to that
+                        registry/name. This is mutually exclusive with --image-name.
+                        For docker hub, use username.
     --namespace        Kubernetes namespace to deploy to. Default: default
     --pull-secret      The secret holding a private registry credentials
-    --polling-interval The polling interval for checking non-http triggers. Default: 30 (seconds)
-    --cooldown-period  The cooldown period for the deployment before scaling back to 0 after all triggers are no longer
-                        active. Default: 300 (seconds)
-    --secrets-name     The name of a secrets collection to use in the deployment instead of generating one based on loc
-                       al.settings.json
+    --polling-interval The polling interval for checking non-http triggers. Default:
+                        30 (seconds)
+    --cooldown-period  The cooldown period for the deployment before scaling back to
+                        0 after all triggers are no longer active. Default: 300 (sec
+                       onds)
+    --secrets-name     The name of a secrets collection to use in the deployment ins
+                       tead of generating one based on local.settings.json
     --config-map-name  The name of a config map to use in the deployment
-    --no-docker        with --image-name, the core-tools will inspect the functions inside the image. This will require
-                        mounting the image filesystem. Passing --no-docker uses current directory for functions.
-    --use-config-map   local.settings.json will be creates as Secret/V1 object. This will create is as a ConfigMap inst
-                       ead.
+    --no-docker        with --image-name, the core-tools will inspect the functions
+                       inside the image. This will require mounting the image filesy
+                       stem. Passing --no-docker uses current directory for function
+                       s.
+    --use-config-map   local.settings.json will be creates as Secret/V1 object. This
+                        will create is as a ConfigMap instead.
     --dry-run          Show the deployment template
 ```
