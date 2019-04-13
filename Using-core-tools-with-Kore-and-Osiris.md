@@ -49,7 +49,8 @@ use the service ip for invoking HttpTrigger functions
 Usage: func kubernetes [context] <action> [-/--options]
 
 Actions:
-install  Install Kore (non-http scale to zero) and Osiris (http scale to zero) in the kubernetes cluster from kubectl config
+install  Install Kore (non-http scale to zero) and Osiris (http scale to zero) in 
+         the kubernetes cluster from kubectl config
     --namespace Kubernetes namespace to deploy to. Default: default
     --kore-only Install Kore only. By default both kore (non-http scale to zero) and
                  osiris (http scale to zero) are installed
@@ -58,7 +59,7 @@ install  Install Kore (non-http scale to zero) and Osiris (http scale to zero) i
 deploy
     --name             The name used for the deployment and other artifacts in kuber
                        netes
-    --image-name                              Image to use for the pod deployment and to read functions from
+    --image-name       Image to use for the pod deployment and to read functions from
     --registry         When set, a docker build is run and an image is pused to that
                         registry/name. This is mutually exclusive with --image-name.
                         For docker hub, use username.
