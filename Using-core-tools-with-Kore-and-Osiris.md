@@ -14,7 +14,8 @@ chmod +x ./certgen/certgen
 ## Deploy Kore and Osiris
 
 ```bash
-func kubernetes install --namespace {a namespace} # --dry-run will print the deployment yaml
+func kubernetes install --namespace {a namespace}
+# --dry-run will print the deployment yaml
 ```
 
 ## Deploy a functions project
@@ -27,7 +28,8 @@ func new # Supported triggers for autoscaling are Http and Azure Queues
 
 # make sure to put the connection string for your queue function in local.settings.json
 
-func kubernetes deploy --name {deployment-name} --registry {dockerhub-alias or private registry} --namespace {namespace}
+func kubernetes deploy --name {deployment-name} \
+    --registry {dockerhub-alias or private registry} --namespace {namespace}
 # Other options --polling-interval {default is 30} --cooldown-period {default is 300}
 # for help `func kubernetes`
 ```
