@@ -18,15 +18,18 @@ func kubernetes install --namespace {a namespace} # --dry-run will print the dep
 ```
 
 ## Deploy a functions project
+
 ```bash
 mkdir proj && cd proj
-func init . --docker --worker-runtime dotnet
+func init . --docker
+
 func new # Supported triggers for autoscaling are Http and Azure Queues
+
 # make sure to put the connection string for your queue function in local.settings.json
+
 func kubernetes deploy --name {deployment-name} --registry {dockerhub-alias or private registry} --namespace {namespace}
 # Other options --polling-interval {default is 30} --cooldown-period {default is 300}
 # for help `func kubernetes`
-
 ```
 
 This will create 2 deployments `{deployment-name}` and `{deployment-name}-http`, where `{deployment-name}` is for non-http functions, and `{deployment-name}-http` is for httpTrigger functions. 
