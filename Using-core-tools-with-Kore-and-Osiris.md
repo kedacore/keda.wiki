@@ -1,13 +1,12 @@
 ## Prerequisites
 
 - Download the cli for your platform
-    - [windows](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.win-x64.2.6.35.zip)
-    - [osx](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.osx-x64.2.6.35.zip)
-    - [linux](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.linux-x64.2.6.35.zip)
+    - [windows](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.win-x64.2.6.40.zip)
+    - [osx](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.osx-x64.2.6.40.zip)
+    - [linux](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.linux-x64.2.6.40.zip)
 - **For OSX and Linux**: Make sure to run
 ```bash
 chmod +x ./func
-chmod +x ./certgen/certgen
 ```
 - kubectl logged into a kubernetes cluster.
 
@@ -39,9 +38,6 @@ kubectl get services --namespace {namespace}
 ```
 
 use the service ip for invoking HttpTrigger functions
-
-
-
 
 #### help
 
