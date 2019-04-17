@@ -1,7 +1,25 @@
-### Supported Triggers:
-- [Azure Storage Queues]()
-- [RabbitMQ Queues]()
-- [Kafka topics]()
+## ScaledObject
+
+```yaml
+apiVersion: kore.k8s.io/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {scaled-object-name}
+spec:
+  scaleTargetRef:
+    deploymentName: {deployment-name} # must be in the same namespace
+  pollingInterval: 30  # Optional. Default: 30 seconds
+  cooldownPeriod:  300  # Optional. Default: 300 seconds
+  minReplicaCount: 0   # Optional. Default: 0
+  maxReplicaCount: 100 # Optional. Default: 100
+  triggers:
+  # {list of triggers to activate the deployment}
+```
+
+## Supported Triggers:
+- [Azure Storage Queues](https://github.com/Azure/Kore/wiki/ScaledObject-spec#azure-storagequeues)
+- [RabbitMQ Queues](https://github.com/Azure/Kore/wiki/ScaledObject-spec#rabitmq-queues)
+- [Kafka topics](https://github.com/Azure/Kore/wiki/ScaledObject-spec#kafka-topics)
 
 #### Azure StorageQueues:
 
