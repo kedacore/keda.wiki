@@ -1,5 +1,7 @@
 ## ScaledObject
 
+[`types.go`](https://github.com/Azure/Kore/blob/master/pkg/apis/kore/v1alpha1/types.go)
+
 ```yaml
 apiVersion: kore.k8s.io/v1alpha1
 kind: ScaledObject
