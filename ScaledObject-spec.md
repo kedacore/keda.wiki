@@ -11,7 +11,7 @@ spec:
   scaleTargetRef:
     deploymentName: {deployment-name} # must be in the same namespace
   pollingInterval: 30  # Optional. Default: 30 seconds
-  cooldownPeriod:  300  # Optional. Default: 300 seconds
+  cooldownPeriod:  300 # Optional. Default: 300 seconds
   minReplicaCount: 0   # Optional. Default: 0
   maxReplicaCount: 100 # Optional. Default: 100
   triggers:
