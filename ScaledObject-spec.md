@@ -68,7 +68,6 @@ Example: [`examples/azurequeue_scaledobject.yaml`](https://github.com/Azure/Kore
 ```yaml
   triggers:
   - type: azure-queue
-    name: 
     metadata:
       queueName: functionsqueue
       queueLength: 5 # Optional. Queue length target for HPA. Default: 5 messages
@@ -82,7 +81,6 @@ Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/Azure/Kore/b
 ```yaml
   triggers:
   - type: rabbitMQ
-    name:
     metadata:
       host: amqp://guest:guest@rabbitmq.svc:5672/
       queueLength: 20 # Optional. Queue length target for HPA. Default: 20 messages
