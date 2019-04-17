@@ -27,9 +27,10 @@ func new # Supported triggers for autoscaling are Http and Azure Queues
 
 # make sure to put the connection string for your queue function in local.settings.json
 
-func kubernetes deploy --name {deployment-name} \
-    --registry {dockerhub-alias or private registry} \
-    --namespace {namespace}
+func kubernetes deploy \
+    --name {deployment-name} \
+    --namespace {namespace} \
+    --registry {dockerhub-alias or private registry}
 ```
 
 This will create 2 deployments `{deployment-name}` and `{deployment-name}-http`, where `{deployment-name}` is for non-http functions, and `{deployment-name}-http` is for httpTrigger functions. 
