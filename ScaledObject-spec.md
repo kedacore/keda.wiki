@@ -25,7 +25,7 @@ spec:
 
 #### Azure StorageQueues:
 
-Example: [`azurequeue_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/azurequeue_scaledobject.yaml)
+Example: [`examples/azurequeue_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/azurequeue_scaledobject.yaml)
 
 ```yaml
   triggers:
@@ -39,7 +39,7 @@ Example: [`azurequeue_scaledobject.yaml`](https://github.com/Azure/Kore/blob/mas
 
 #### RabitMQ Queues:
 
-Example: [`rabbitmq_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/rabbitmq_scaledobject.yaml)
+Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/rabbitmq_scaledobject.yaml)
 
 ```yaml
   triggers:
@@ -53,7 +53,7 @@ Example: [`rabbitmq_scaledobject.yaml`](https://github.com/Azure/Kore/blob/maste
 
 #### Kafka Topics:
 
-Example: [`kafka_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/kafka_scaledobject.yaml)
+Example: [`examples/kafka_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/kafka_scaledobject.yaml)
 
 ```yaml
   - type: kafka
