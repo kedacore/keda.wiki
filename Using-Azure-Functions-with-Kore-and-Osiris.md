@@ -69,6 +69,9 @@ deploy
     --secrets-name     The name of a secrets collection to use in the deployment ins
                        tead of generating one based on local.settings.json
     --config-map-name  The name of a config map to use in the deployment
+    --service-type     Kubernetes Service Type for the http enabled deployment.
+                       Default LoadBalancer  Valid options: ClusterIP, NodePort,
+                       LoadBalancer
     --no-docker        with --image-name, the core-tools will inspect the functions
                        inside the image. This will require mounting the image filesy
                        stem. Passing --no-docker uses current directory for function
