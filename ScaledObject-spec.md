@@ -27,12 +27,16 @@ The name of the deployment this scaledObject is for. This is the deployment kore
 
 **Assumptions:** `deploymentName` is in the same namespace as the scaledObject
 
+***
+
 ```yaml
   pollingInterval: 30  # Optional. Default: 30 seconds
 ```
 This is the interval to check each trigger on. By default Kore will check each trigger source on every ScaledObject every 30 seconds.
 
 **Example:** in a queue scenario, kore will check the queueLength every `pollingInterval`, and scale the deployment up or down accordingly. 
+
+***
 
 ```yaml
   cooldownPeriod:  300 # Optional. Default: 300 seconds
@@ -42,11 +46,15 @@ The period to wait after the last trigger reported active before scaling the dep
 
 **Example:** wait 5 minutes after the last time kore checked the queue and it was empty. (this is obviously dependent on `pollingInterval`)
 
+***
+
 ```yaml
   minReplicaCount: 0   # Optional. Default: 0
 ```
 
 Minimum number of replicas kore will scale the deployment down to. By default it's scale to zero, but you can use it with some other value as well. Kore will not enforce that value, meaning you can manually scale the deployment to 0 and kore will not scale it back up. However, when kore itself is scaling the deployment it will respect the value set there. 
+
+***
 
 ```yaml
   maxReplicaCount: 100 # Optional. Default: 100
