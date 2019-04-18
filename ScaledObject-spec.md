@@ -34,7 +34,7 @@ The name of the deployment this scaledObject is for. This is the deployment kore
 ```
 This is the interval to check each trigger on. By default Kore will check each trigger source on every ScaledObject every 30 seconds.
 
-**Example:** if this is a queue scenario, kore will check the queueLength every `pollingInterval`, and scale the deployment up or down accordingly. 
+**Example:** in a queue scenario, kore will check the queueLength every `pollingInterval`, and scale the deployment up or down accordingly. 
 
 ```yaml
   cooldownPeriod:  300 # Optional. Default: 300 seconds
