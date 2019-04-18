@@ -29,7 +29,7 @@ func new # Supported triggers for autoscaling are Http and Azure Queues
 
 func kubernetes deploy \
     --name {deployment-name} \
-    --namespace {namespace} \
+    --namespace {namespace} \ # Optional. Default: 'default'
     --registry {dockerhub-alias or private registry}
 ```
 
