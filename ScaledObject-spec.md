@@ -106,6 +106,7 @@ Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/Azure/Kore/b
 Example: [`examples/kafka_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/kafka_scaledobject.yaml)
 
 ```yaml
+  triggers:
   - type: kafka
     metadata:
       brokers: kafka.svc:9092 
