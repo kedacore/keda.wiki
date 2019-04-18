@@ -25,9 +25,7 @@ spec:
 ```
 The name of the deployment this scaledObject is for. This is the deployment kore will scale up and setup an HPA for based on the triggers defined in `triggers:`. 
 
-##### Assumptions:
-- `deploymentName` is in the same namespace as the scaledObject
-
+**Assumptions:** `deploymentName` is in the same namespace as the scaledObject
 
 ```yaml
   pollingInterval: 30  # Optional. Default: 30 seconds
