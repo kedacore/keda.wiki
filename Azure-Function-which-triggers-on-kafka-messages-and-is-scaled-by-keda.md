@@ -1,4 +1,4 @@
-## Deploy Kafka to your Kubernetes cluster
+1. ## Deploy Kafka to your Kubernetes cluster
 
 The sample application can be deployed to a Kubernetes cluster. We will be using [Confluent's Kafka Helm Chart](https://docs.confluent.io/current/installation/installing_cp/cp-helm-charts/docs/index.html).
 
