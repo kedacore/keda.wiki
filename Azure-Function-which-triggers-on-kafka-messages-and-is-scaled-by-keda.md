@@ -1,4 +1,4 @@
-1. ## Deploy Kafka to your Kubernetes cluster
+## 1. Deploy Kafka to your Kubernetes cluster
 
 The sample application can be deployed to a Kubernetes cluster. We will be using [Confluent's Kafka Helm Chart](https://docs.confluent.io/current/installation/installing_cp/cp-helm-charts/docs/index.html).
 
@@ -27,7 +27,7 @@ NAME                                      READY   STATUS    RESTARTS   AGE
 [nameOfKafkaCluster]-cp-zookeeper-1                    2/2     Running   0          9m9s
 [nameOfKafkaCluster]-cp-zookeeper-2                    2/2     Running   0          8m16s
 ```
-## Set up Kore on your cluster
+##2. Set up Keda on your cluster
 Follow steps 1 and 2 from here: https://github.com/Azure/Kore/wiki/Deploying-Kore-and-Functions 
 
 ## Deploy your function app to the Kubernetes cluster
