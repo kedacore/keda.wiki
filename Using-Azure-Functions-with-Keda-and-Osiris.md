@@ -10,7 +10,7 @@ chmod +x ./func
 ```
 - kubectl logged into a kubernetes cluster.
 
-## Deploy Kore and Osiris
+## Deploy Keda and Osiris
 
 ```bash
 func kubernetes install --namespace {a namespace}
