@@ -28,7 +28,7 @@ NAME                                      READY   STATUS    RESTARTS   AGE
 [nameOfKafkaCluster]-cp-zookeeper-2                    2/2     Running   0          8m16s
 ```
 ## 2. Set up Keda on your cluster
-Follow the instructions from here: https://github.com/Azure/Kore/wiki/Deploying-keda-with-helm
+Follow the instructions from here: https://github.com/kedacore/keda/wiki/Deploying-keda-with-helm
 
 ## 3. Deploy your function app to the Kubernetes cluster
 
