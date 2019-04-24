@@ -1,9 +1,9 @@
 ## ScaledObject
 
-[`types.go`](https://github.com/Azure/Kore/blob/master/pkg/apis/kore/v1alpha1/types.go)
+[`types.go`](https://github.com/kedacore/keda/blob/master/pkg/apis/keda/v1alpha1/types.go)
 
 ```yaml
-apiVersion: kore.k8s.io/v1alpha1
+apiVersion: keda.k8s.io/v1alpha1
 kind: ScaledObject
 metadata:
   name: {scaled-object-name}
@@ -25,7 +25,7 @@ spec:
   scaleTargetRef:
     deploymentName: {deployment-name} # must be in the same namespace
 ```
-The name of the deployment this scaledObject is for. This is the deployment kore will scale up and setup an HPA for based on the triggers defined in `triggers:`. Make sure to include the deployment name in the label as well, otherwise the metrics provider will not be able to query the metrics for the scaled object and 1-n scale will be broken.
+The name of the deployment this scaledObject is for. This is the deployment keda will scale up and setup an HPA for based on the triggers defined in `triggers:`. Make sure to include the deployment name in the label as well, otherwise the metrics provider will not be able to query the metrics for the scaled object and 1-n scale will be broken.
 
 **Assumptions:** `deploymentName` is in the same namespace as the scaledObject
 
@@ -34,9 +34,9 @@ The name of the deployment this scaledObject is for. This is the deployment kore
 ```yaml
   pollingInterval: 30  # Optional. Default: 30 seconds
 ```
-This is the interval to check each trigger on. By default Kore will check each trigger source on every ScaledObject every 30 seconds.
+This is the interval to check each trigger on. By default Keda will check each trigger source on every ScaledObject every 30 seconds.
 
-**Example:** in a queue scenario, kore will check the queueLength every `pollingInterval`, and scale the deployment up or down accordingly. 
+**Example:** in a queue scenario, keda will check the queueLength every `pollingInterval`, and scale the deployment up or down accordingly. 
 
 ***
 
@@ -46,7 +46,7 @@ This is the interval to check each trigger on. By default Kore will check each t
 
 The period to wait after the last trigger reported active before scaling the deployment back to 0. By default it's 5 minutes (300 seconds)
 
-**Example:** wait 5 minutes after the last time kore checked the queue and it was empty. (this is obviously dependent on `pollingInterval`)
+**Example:** wait 5 minutes after the last time keda checked the queue and it was empty. (this is obviously dependent on `pollingInterval`)
 
 ***
 
@@ -54,7 +54,7 @@ The period to wait after the last trigger reported active before scaling the dep
   minReplicaCount: 0   # Optional. Default: 0
 ```
 
-Minimum number of replicas kore will scale the deployment down to. By default it's scale to zero, but you can use it with some other value as well. Kore will not enforce that value, meaning you can manually scale the deployment to 0 and kore will not scale it back up. However, when kore itself is scaling the deployment it will respect the value set there. 
+Minimum number of replicas keda will scale the deployment down to. By default it's scale to zero, but you can use it with some other value as well. Keda will not enforce that value, meaning you can manually scale the deployment to 0 and keda will not scale it back up. However, when keda itself is scaling the deployment it will respect the value set there. 
 
 ***
 
@@ -62,16 +62,16 @@ Minimum number of replicas kore will scale the deployment down to. By default it
   maxReplicaCount: 100 # Optional. Default: 100
 ```
 
-This setting is passed to the HPA definition that kore will create for a given deployment. 
+This setting is passed to the HPA definition that keda will create for a given deployment. 
 
 ## Supported Triggers:
-- [Azure Storage Queues](https://github.com/Azure/Kore/wiki/ScaledObject-spec#azure-storagequeues)
-- [RabbitMQ Queues](https://github.com/Azure/Kore/wiki/ScaledObject-spec#rabitmq-queues)
-- [Kafka topics](https://github.com/Azure/Kore/wiki/ScaledObject-spec#kafka-topics)
+- [Azure Storage Queues](https://github.com/kedacore/keda/wiki/ScaledObject-spec#azure-storagequeues)
+- [RabbitMQ Queues](https://github.com/Azure/kedacore/keda/ScaledObject-spec#rabitmq-queues)
+- [Kafka topics](https://github.com/Azure/kedacore/keda/ScaledObject-spec#kafka-topics)
 
 #### Azure StorageQueues:
 
-Example: [`examples/azurequeue_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/azurequeue_scaledobject.yaml)
+Example: [`examples/azurequeue_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/azurequeue_scaledobject.yaml)
 
 ```yaml
   triggers:
@@ -92,7 +92,7 @@ The "connection" value is the name of the environment variable your deployment u
 
 #### RabitMQ Queues:
 
-Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/rabbitmq_scaledobject.yaml)
+Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/rabbitmq_scaledobject.yaml)
 
 ```yaml
   triggers:
@@ -105,7 +105,7 @@ Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/Azure/Kore/b
 
 #### Kafka Topics:
 
-Example: [`examples/kafka_scaledobject.yaml`](https://github.com/Azure/Kore/blob/master/examples/kafka_scaledobject.yaml)
+Example: [`examples/kafka_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/kafka_scaledobject.yaml)
 
 ```yaml
   triggers:
