@@ -47,10 +47,10 @@ use the service ip for invoking HttpTrigger functions
 Usage: func kubernetes [context] <action> [-/--options]
 
 Actions:
-install  Install Kore (non-http scale to zero) and Osiris (http scale to zero) in 
+install  Install Keda (non-http scale to zero) and Osiris (http scale to zero) in 
          the kubernetes cluster from kubectl config
     --namespace Kubernetes namespace to deploy to. Default: default
-    --kore-only Install Kore only. By default both kore (non-http scale to zero) and
+    --keda-only Install Keda only. By default both keda (non-http scale to zero) and
                  osiris (http scale to zero) are installed
     --dry-run   Show the deployment template
 
