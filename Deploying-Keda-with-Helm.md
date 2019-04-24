@@ -21,5 +21,5 @@ helm repo add kedacore https://projectkore.blob.core.windows.net/helm
 helm repo update
 
 # Install keda-edge chart
-helm install projectkore/keda-edge --devel --set logLevel=debug
+helm install kedacore/keda-edge --devel --set logLevel=debug
 ```
