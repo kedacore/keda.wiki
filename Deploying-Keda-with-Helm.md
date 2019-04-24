@@ -15,11 +15,11 @@ helm init --service-account tiller
 2. Install `Helm` chart
 ```bash
 # Add Helm repo
-helm repo add projectkore https://projectkore.blob.core.windows.net/helm
+helm repo add kedacore https://projectkore.blob.core.windows.net/helm
 
 # Update Helm repo
 helm repo update
 
-# Install kore-edge chart
-helm install projectkore/kore-edge --devel --set logLevel=debug
+# Install keda-edge chart
+helm install projectkore/keda-edge --devel --set logLevel=debug
 ```
