@@ -96,7 +96,7 @@ Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/kedacore/ked
 
 ```yaml
   triggers:
-  - type: rabbitMQ
+  - type: rabbitmq
     metadata:
       host: amqp://guest:guest@rabbitmq.svc:5672/
       queueLength: 20 # Optional. Queue length target for HPA. Default: 20 messages
