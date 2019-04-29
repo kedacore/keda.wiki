@@ -1,0 +1,15 @@
+## README.md
+
+Here's my thinking for the README
+
+### Sections
+
+* Overview
+* Installing 
+* Link to quickstarts (Azure Functions + Queues, Azure Functions + Kafka, or Go + RabbitMQ)
+* How it works
+* Get involved
+
+## Wiki
+
+* ScaledObject definitions (modify the one there today)
