@@ -13,3 +13,5 @@ Here's my thinking for the README
 ## Wiki
 
 * ScaledObject definitions (modify the one there today)
+* Installing with Helm
+* Using KEDA + Azure Functions + Osiris
