@@ -1,9 +1,9 @@
 ## Prerequisites
 
 - Download the cli for your platform
-    - [windows](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.win-x64.2.7.46.zip)
-    - [osx](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.osx-x64.2.7.46.zip)
-    - [linux](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.linux-x64.2.7.46.zip)
+    - [windows](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.win-x64.2.7.72.zip)
+    - [osx](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.osx-x64.2.7.72.zip)
+    - [linux](https://ahmelsayed.blob.core.windows.net/public/k8s/Azure.Functions.Cli.linux-x64.2.7.72.zip)
 - **For OSX and Linux**: Make sure to run
 ```bash
 chmod +x ./func
