@@ -15,7 +15,7 @@ helm init --service-account tiller
 2. Install `Helm` chart
 ```bash
 # Add Helm repo
-helm repo add kedacore https://projectkore.blob.core.windows.net/helm
+helm repo add kedacore https://kedacore.azureedge.net/helm
 
 # Update Helm repo
 helm repo update
