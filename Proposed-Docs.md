@@ -1,5 +1,7 @@
 ## README.md
 
+🚧[Working on README here](https://github.com/jeffhollan/keda/blob/readme-edits/README.md)
+
 Here's my thinking for the README
 
 ### Sections
