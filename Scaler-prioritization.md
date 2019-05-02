@@ -7,10 +7,10 @@ The following are the scalers that are supported today and those that are planne
 * RabbitMQ
 * Azure Storage Queues
 * Azure Service Bus Queues
+* Azure Service Bus Topics
 * HTTP / Cloud Events (via integration with Osiris / Knative / or other HTTP scale-to-zero components)
 
 **Planned**
-* Azure Service Bus Topics
 * Azure Event Hubs
 * Azure Storage Blobs
 * Azure Cosmos DB
