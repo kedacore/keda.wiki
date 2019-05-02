@@ -18,7 +18,7 @@ func kubernetes install --keda-only --namespace keda
 
 The output should look like this:
 
-```bash
+```console
 $ func kubernetes install --keda-only --namespace keda
 namespace/keda created
 customresourcedefinition.apiextensions.k8s.io/scaledobjects.keda.k8s.io created
@@ -34,7 +34,7 @@ apiservice.apiregistration.k8s.io/v1beta1.external.metrics.k8s.io created
 
 `oc -n keda get pods` should now show the keda controller being deployed.
 
-```bash
+```console
 $ oc -n keda get pods
 NAME                    READY     STATUS    RESTARTS   AGE
 keda-5f5674b499-n6snr   1/1       Running   0          93s
@@ -80,7 +80,7 @@ spec:
 
 You should now see Kafka pods appearing in the `openshift-operators` namespace.
 
-```bash
+```console
 $ oc -n openshift-operators get pods
 NAME                                          READY     STATUS    RESTARTS   AGE
 my-cluster-entity-operator-55c4676687-5qrvt   3/3       Running   0          5m27s
@@ -186,7 +186,7 @@ oc exec kafka-client -- sh -c 'echo "{\"text\": \"this is not something nice to 
 
 After doing that, you should see a pod appear to handle the event.
 
-```bash
+```console
 $ oc get pods
 NAME                                READY     STATUS    RESTARTS   AGE
 twitter-function-5d684fd7b7-8bqwn   1/1       Running   0          10s
@@ -194,7 +194,7 @@ twitter-function-5d684fd7b7-8bqwn   1/1       Running   0          10s
 
 Now checking the logs of that pod you'll see the event coming in and being analyzed.
 
-```bash
+```console
 $ oc logs twitter-function-5d684fd7b7-8bqwn
 ...
 info: Function.KafkaTwitterTrigger.User[0]
