@@ -1,4 +1,4 @@
-The following are the scalars that are supported today and those that are planned
+The following are the scalers that are supported today and those that are planned
 
 ## Triggers
 
