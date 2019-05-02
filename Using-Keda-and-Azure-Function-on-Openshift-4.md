@@ -1,5 +1,7 @@
 # Keda on OCP4 Tutorial
 
+The below will walk you through creating a Kafka instance, publishing your function to a cluster, and then publishing an agent to pull data from Twitter and publish it to Kafka. As the events land in Kafka, the function will automatically trigger and scale. Feel free to skip portions if they already exist in your cluster.
+
 ## Prerequisites
 
 - A running OCP4 cluster
@@ -40,7 +42,11 @@ keda-5f5674b499-n6snr   1/1       Running   0          93s
 
 ## Install Kafka using the Strimzi operator
 
+### Install the operator itself
+
 Follow the [install instructions for the Strimzi Kafka operator](https://operatorhub.io/operator/stable/strimzi-cluster-operator.v0.11.1) on OperatorHub.io. Alternatively, in your OCP4 UI, head to *Catalog*/*OperatorHub* and search for the **Strimzi Kafka** operator. Install it.
+
+### Create a Kafka instance
 
 Create your Kafka instance by applying the following YAML. These are the default settings of creating a Kafka instance via the UI. You can create it there as well via **Catalog**/**Installed Operators**/**Strimzi Kafka** and navigating to the *Create new* button on the Kafka resource.
 
@@ -87,13 +93,15 @@ my-cluster-zookeeper-2                        2/2       Running   0          6m5
 strimzi-cluster-operator-66d7bd49f8-qlmbx     1/1       Running   0          11m
 ```
 
-And then create a topic `my-topic` by applying the following YAML. Note the connections being made to the cluster we created above via the `strimzi.io/cluster` label. These are the default settings of creating a Kafka topic via the UI. You can create it there as well via **Catalog**/**Installed Operators**/**Strimzi Kafka** and navigating to the *Create new* button on the Kafka Topic resource.
+### Create a Kafka topic
+
+Now create a topic `twitter` by applying the following YAML. Note the connections being made to the cluster we created above via the `strimzi.io/cluster` label. These are the default settings of creating a Kafka topic via the UI. You can create it there as well via **Catalog**/**Installed Operators**/**Strimzi Kafka** and navigating to the *Create new* button on the Kafka Topic resource.
 
 ```yaml
 apiVersion: kafka.strimzi.io/v1alpha1
 kind: KafkaTopic
 metadata:
-  name: my-topic
+  name: twitter
   labels:
     strimzi.io/cluster: my-cluster
   namespace: openshift-operators
@@ -104,6 +112,8 @@ spec:
     retention.ms: 604800000
     segment.bytes: 1073741824
 ```
+
+### Deploy a Kafka client
 
 To be able to play with this Kafka instance later, install a Kafka client into the cluster by applying `client.yaml`.
 
@@ -123,153 +133,81 @@ spec:
       - "exec tail -f /dev/null"
 ```
 
-## `func` CLI based
+## Using the sample
 
-First, initialize your function project using `func init MyFunction --docker --worker-runtime dotnet`. In that directory, create a new file called `MyFunction.cs` with the following contents:
-
-```csharp
-using System;
-using Microsoft.Azure.WebJobs;
-using Microsoft.Azure.WebJobs.Host;
-using Microsoft.Extensions.Logging;
-using Microsoft.Azure.WebJobs.Extensions.Kafka;
-
-namespace MyFunction
-{
-    public static class MyFunction
-    {
-        [FunctionName("MyFunction")]
-        public static void Run([KafkaTrigger("my-cluster-kafka-brokers.openshift-operators:9092", "my-topic", ConsumerGroup = "my-group")] KafkaEventData[] kafkaEvents, ILogger logger)
-        {
-            foreach (var kafkaEvent in kafkaEvents)
-                logger.LogInformation(kafkaEvent.Value.ToString());
-        }
-    }
-}
-```
-
-Note the references to the kafka cluster and the topic that were created earlier.
-
-To be able to actually compile this, we need to add support for the experimental Kafka trigger to our project. Modify `MyFunction.csproj` and add the following line below the `PackageReference` including the Functions SDK.
-
-```xml
-<PackageReference Include="Microsoft.Azure.WebJobs.Extensions.Kafka" Version="1.0.0-alpha" />
-```
-
-The whole file should look similar to this:
-
-```xml
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>netcoreapp2.1</TargetFramework>
-    <AzureFunctionsVersion>v2</AzureFunctionsVersion>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Sdk.Functions" Version="1.0.24" />
-    <PackageReference Include="Microsoft.Azure.WebJobs.Extensions.Kafka" Version="1.0.0-alpha" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Update="host.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="local.settings.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
-    </None>
-  </ItemGroup>
-</Project>
-```
-
-Now you're all set. Deploy the application using `func kubernetes deploy --name "myfunction" --registry $DOCKER_HUB_ID`. Observe how your application is built, pushed and then deployed to the OCP cluster.
-
-Since there is no traffic on the Kafka topic the function's pods might not even spawn or may be torn down immediately. That's the scale to zero aspect of Keda. To make the pods appear, we need to generate some load on the given Kafka topic.
+### Clone the TypeScript based Kafka example and navigate to it
 
 ```
-oc exec kafka-client -- sh -c 'echo "test\ntest\ntest\ntest\ntest\ntest" | kafka-console-producer --broker-list my-cluster-kafka-brokers.openshift-operators:9092 --topic my-topic'
+git clone https://github.com/kedacore/sample-typescript-kafka-azure-function
+cd sample-typescript-kafka-azure-function
 ```
 
-This will generate 6 messages with the body "test" on the topic. You can now observe the pod appearing and handling that load.
+Edit the `function.json` file to point to the Kafka cluster created above.
 
-TBD: Scale up. Handling the messages (should be observable in logs).
-
-
-## Manual test
-
-First execute `oc apply -f deployment.yaml`, it's a simple deployment doing nothing but acting as our pod scaleup/scaledown showcase.
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: hello-kubernetes
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: hello-kubernetes
-  template:
-    metadata:
-      labels:
-        deploymentName: hello-kubernetes
-        app: hello-kubernetes
-    spec:
-      containers:
-      - name: hello-kubernetes
-        image: paulbouwer/hello-kubernetes:1.5
-        ports:
-        - containerPort: 8080
+```diff
+diff --git a/KafkaTwitterTrigger/function.json b/KafkaTwitterTrigger/function.json
+index 8b1da0c..3c96501 100644
+--- a/KafkaTwitterTrigger/function.json
++++ b/KafkaTwitterTrigger/function.json
+@@ -5,7 +5,7 @@
+       "direction": "in",
+       "name": "event",
+       "topic": "twitter",
+-      "brokerList": "kafka-cp-kafka-headless.default.svc.cluster.local:9092",
++      "brokerList": "my-cluster-kafka-brokers.openshift-operators:9092",
+       "consumerGroup": "functions",
+       "dataType": "binary"
+     }
 ```
 
-Then apply the `ScaleObject`, the resource telling Keda how to behave with regards to scaling the application: `oc apply -f object.yaml`
+### Deploy the function
 
-```yaml
-apiVersion: keda.k8s.io/v1alpha1
-kind: ScaledObject
-metadata:
-  name: kafka-scaledobject
-  namespace: default
-  labels:
-    deploymentName: hello-kubernetes
-spec:
-  scaleTargetRef:
-    deploymentName: hello-kubernetes
-  pollingInterval: 30
-  triggers:
-  - type: kafka
-    metadata:
-      brokers: my-cluster-kafka-brokers.openshift-operators:9092
-      consumerGroup: my-group # Make sure that this consumer group name is the same one as the one that is consuming topics
-      topic: my-topic
-      lagThreshold: "5"
+```
+func kubernetes deploy --name twitter-function --registry $DOCKER_HUB_USERNAME
 ```
 
-After applying these, you will see two pods appear, one for the deployment and one containing the Kafka client:
+Alternatively, you can build and publish the image on your own and provide the --image-name instead of the --registry
+
+### Validate the function is deployed
+
+```
+oc get deploy
+```
+
+You should see the twitter-function is deployed, but since there are no Twitter events it has 0 replicas.
+
+### Generate test twitter data
+
+As our function is listening for arbitrary data on the `twitter` topic and only analyzes the `text` field of the incoming JSON decoded data you can easily create a test workload to test the function works as intended. Using the the Kafka client installed earlier you can create messages on the topic that look like tweets to the function:
+
+```
+oc exec kafka-client -- sh -c 'echo "{\"text\": \"this is not something nice to say\"}" | kafka-console-producer --broker-list my-cluster-kafka-brokers.openshift-operators:9092 --topic twitter'
+```
+
+After doing that, you should see a pod appear to handle the event.
 
 ```bash
-oc get pods
+$ oc get pods
 NAME                                READY     STATUS    RESTARTS   AGE
-hello-kubernetes-68bd79b84c-cwnl2   1/1       Running   0          21s
-kafka-client                        1/1       Running   0          21m
+twitter-function-5d684fd7b7-8bqwn   1/1       Running   0          10s
 ```
 
-If we wait for a while, the `hello-kubernetes` pod will disappear due to the lack of messages in Kafka. That's the scale-to-zero capability of Keda. To scale our pods up and out we will produce some load in our Kafka topic. Note that the app itself does not consume this load so it's just used to show how autoscaling works in principle.
+Now checking the logs of that pod you'll see the event coming in and being analyzed.
 
-The following commands produces 6 messages with the content "test" to *my-topic*.
-
+```bash
+$ oc logs twitter-function-5d684fd7b7-8bqwn
+...
+info: Function.KafkaTwitterTrigger.User[0]
+      Kafka trigger fired!
+info: Function.KafkaTwitterTrigger.User[0]
+      Tweet analyzed
+      Tweet text: this is not something nice to say
+      Sentiment: 0.42857142857142855
+info: Function.KafkaTwitterTrigger[0]
+      Executed 'Functions.KafkaTwitterTrigger' (Succeeded, Id=19c8a1c7-ad66-4d35-b5b6-1cc90327995e)
+...
 ```
-oc exec kafka-client -- sh -c 'echo "test\ntest\ntest\ntest\ntest\ntest" | kafka-console-producer --broker-list my-cluster-kafka-brokers.openshift-operators:9092 --topic my-topic'
-```
 
-You will see pods appear and eventually even scale to 2 pods (because the ScaleObject has a `lagThreshold` of 5). If we execute this command again, we get 3 pods (12 message in total and a threshold of 5).
+### Using actual twitter data
 
-Now let's consume 5 messages again:
-
-```
-oc exec kafka-client -- kafka-console-consumer --bootstrap-server my-cluster-kafka-bootstrap.openshift-operators:9092 --topic my-topic --from-beginning --group my-group --max-messages 5
-```
-
-After a while (5 minutes by default) the pods will scale back down to just 2 remaining ones. Consuming all messages from the topic will result in all pods disappearing, scaling the deployment to zero again.
-
-```
-oc exec kafka-client -- kafka-console-consumer --bootstrap-server my-cluster-kafka-bootstrap.openshift-operators:9092 --topic my-topic --from-beginning --group my-group --max-messages 7
-```
+Follow the rest of the sample from the [**Feed twitter data**](https://github.com/kedacore/sample-typescript-kafka-azure-function#feed-twitter-data) step on.
