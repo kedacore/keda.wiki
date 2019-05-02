@@ -10,13 +10,7 @@ The below will walk you through creating a Kafka instance, publishing your funct
 
 ## Install Keda
 
-Install keda using the following command using the `func` CLI:
-
-```
-func kubernetes install --keda-only --namespace keda
-```
-
-The output should look like this:
+Install keda using the `func` CLI:
 
 ```console
 $ func kubernetes install --keda-only --namespace keda
