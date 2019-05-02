@@ -69,6 +69,7 @@ This setting is passed to the HPA definition that keda will create for a given d
 - [Kafka topics](#kafka-topics)
 - [Azure Storage Queues](#azure-storage-queues)
 - [Azure Service Bus Queues](#azure-servicebusqueues)
+- [Azure Service Bus Topics](#azure-servicebustopics)
 
 #### Azure Storage Queues:
 
@@ -116,17 +117,33 @@ Example: [`examples/kafka_scaledobject.yaml`](https://github.com/kedacore/keda/b
 
 #### Azure Service Bus Queues
 
-Example: [`examples/azureservicebusqueue_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/azureservicebusqueue_scaledobject.yaml)
+Example: [`examples/azureservicebus_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/azureservicebusqueue_scaledobject.yaml)
 
 
 ```yaml
   triggers:
   - type: azure-servicebus
     metadata:
-      queueName: functionsqueue
-      queueLength: 5 # Optional. Queue length target for HPA. Default: 5 messages
-      connection: STORAGE_CONNECTIONSTRING_ENV_NAME
+      queueName: functions-sbqueue
+      connection: SERVICEBUS_CONNECTIONSTRING_ENV_NAME
+      queueLength: 5 # Optional. Subscription length target for HPA. Default: 5 messages
 ```
 
 The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported. 
 
+#### Azure Service Bus Topics
+
+Example: [`examples/azureservicebus_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/azureservicebusqueue_scaledobject.yaml)
+
+
+```yaml
+  triggers:
+  - type: azure-servicebus
+    metadata:
+      topicName: functions-sbtopic
+      subscriptionName: sbtopic-sub1
+      connection: SERVICEBUS_CONNECTIONSTRING_ENV_NAME
+      queueLength: 5 # Optional. Subscription length target for HPA. Default: 5 messages
+```
+
+The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported. 
