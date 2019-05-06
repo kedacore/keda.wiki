@@ -38,7 +38,7 @@ keda-5f5674b499-n6snr   1/1       Running   0          93s
 
 ### Install the operator itself
 
-Follow the [install instructions for the Strimzi Kafka operator](https://operatorhub.io/operator/stable/strimzi-cluster-operator.v0.11.1) on OperatorHub.io. Alternatively, in your OCP4 UI, head to *Catalog*/*OperatorHub* and search for the **Strimzi Kafka** operator. Install it.
+Follow the [install instructions for the Strimzi Kafka operator](https://operatorhub.io/operator/stable/strimzi-cluster-operator.v0.11.1) on OperatorHub.io. Alternatively, in your OCP4 UI, head to **Catalog**/**OperatorHub** and search for the **Strimzi Kafka** operator. Install it.
 
 ### Create a Kafka instance
 
