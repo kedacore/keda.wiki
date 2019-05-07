@@ -14,6 +14,7 @@ The following are the scalers that are supported today and those that are planne
 * Azure Event Hubs [#14](https://github.com/kedacore/keda/issues/14)
 * Azure Storage Blobs
 * Azure Cosmos DB
+* Azure Monitor
 * Azure Durable Functions
 
 **Help wanted**
