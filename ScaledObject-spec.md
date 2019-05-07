@@ -19,7 +19,7 @@ spec:
   triggers:
   # {list of triggers to activate the deployment}
 ```
-### Details: 
+### Details:
 
 ```yaml
   scaleTargetRef:
@@ -36,7 +36,7 @@ The name of the deployment this scaledObject is for. This is the deployment keda
 ```
 This is the interval to check each trigger on. By default Keda will check each trigger source on every ScaledObject every 30 seconds.
 
-**Example:** in a queue scenario, keda will check the queueLength every `pollingInterval`, and scale the deployment up or down accordingly. 
+**Example:** in a queue scenario, keda will check the queueLength every `pollingInterval`, and scale the deployment up or down accordingly.
 
 ***
 
@@ -54,7 +54,7 @@ The period to wait after the last trigger reported active before scaling the dep
   minReplicaCount: 0   # Optional. Default: 0
 ```
 
-Minimum number of replicas keda will scale the deployment down to. By default it's scale to zero, but you can use it with some other value as well. Keda will not enforce that value, meaning you can manually scale the deployment to 0 and keda will not scale it back up. However, when keda itself is scaling the deployment it will respect the value set there. 
+Minimum number of replicas keda will scale the deployment down to. By default it's scale to zero, but you can use it with some other value as well. Keda will not enforce that value, meaning you can manually scale the deployment to 0 and keda will not scale it back up. However, when keda itself is scaling the deployment it will respect the value set there.
 
 ***
 
@@ -62,31 +62,14 @@ Minimum number of replicas keda will scale the deployment down to. By default it
   maxReplicaCount: 100 # Optional. Default: 100
 ```
 
-This setting is passed to the HPA definition that keda will create for a given deployment. 
+This setting is passed to the HPA definition that keda will create for a given deployment.
 
 ## Supported Triggers:
 - [RabbitMQ Queues](#rabbitmq-queues)
 - [Kafka topics](#kafka-topics)
 - [Azure Storage Queues](#azure-storage-queues)
-- [Azure Service Bus Queues](#azure-servicebusqueues)
-- [Azure Service Bus Topics](#azure-servicebustopics)
-
-#### Azure Storage Queues:
-
-Example: [`examples/azurequeue_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/azurequeue_scaledobject.yaml)
-
-```yaml
-  triggers:
-  - type: azure-queue
-    metadata:
-      queueName: functionsqueue
-      queueLength: 5 # Optional. Queue length target for HPA. Default: 5 messages
-      connection: STORAGE_CONNECTIONSTRING_ENV_NAME
-```
-
-The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported. 
-
-
+- [Azure Service Bus Queues](#azure-service-bus-queues)
+- [Azure Service Bus Topics](#azure-service-bus-topics)
 
 #### RabbitMQ Queues:
 
@@ -109,11 +92,26 @@ Example: [`examples/kafka_scaledobject.yaml`](https://github.com/kedacore/keda/b
   triggers:
   - type: kafka
     metadata:
-      brokerList: kafka.svc:9092 
+      brokerList: kafka.svc:9092
       consumerGroup: my-group
       topicName: test-topic
       lagThreshold: 5 # Optional. How much the stream is lagging on the current consumer group
 ```
+
+#### Azure Storage Queues:
+
+Example: [`examples/azurequeue_scaledobject.yaml`](https://github.com/kedacore/keda/blob/master/examples/azurequeue_scaledobject.yaml)
+
+```yaml
+  triggers:
+  - type: azure-queue
+    metadata:
+      queueName: functionsqueue
+      queueLength: 5 # Optional. Queue length target for HPA. Default: 5 messages
+      connection: STORAGE_CONNECTIONSTRING_ENV_NAME
+```
+
+The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported.
 
 #### Azure Service Bus Queues
 
@@ -129,7 +127,7 @@ Example: [`examples/azureservicebus_scaledobject.yaml`](https://github.com/kedac
       queueLength: 5 # Optional. Subscription length target for HPA. Default: 5 messages
 ```
 
-The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported. 
+The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported.
 
 #### Azure Service Bus Topics
 
@@ -146,4 +144,4 @@ Example: [`examples/azureservicebus_scaledobject.yaml`](https://github.com/kedac
       queueLength: 5 # Optional. Subscription length target for HPA. Default: 5 messages
 ```
 
-The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported. 
+The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported.
