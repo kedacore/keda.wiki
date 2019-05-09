@@ -12,7 +12,7 @@ The following are the scalers that are supported today and those that are planne
 
 **Planned**
 * Azure Event Hubs [#14](https://github.com/kedacore/keda/issues/14)
-* Promethues [#156](https://github.com/kedacore/keda/issues/156)
+* Prometheus [#156](https://github.com/kedacore/keda/issues/156)
 * Azure Storage Blobs [#154](https://github.com/kedacore/keda/issues/154)
 * Azure Cosmos DB 
 * Azure Monitor
