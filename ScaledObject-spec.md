@@ -80,7 +80,7 @@ Example: [`examples/rabbitmq_scaledobject.yaml`](https://github.com/kedacore/ked
   - type: rabbitmq
     metadata:
       host: amqp://guest:guest@rabbitmq.svc:5672/
-      queueLength: 20 # Optional. Queue length target for HPA. Default: 20 messages
+      queueLength: '20' # Optional. Queue length target for HPA. Default: 20 messages
       queueName: testqueue
 ```
 
@@ -95,7 +95,7 @@ Example: [`examples/kafka_scaledobject.yaml`](https://github.com/kedacore/keda/b
       brokerList: kafka.svc:9092
       consumerGroup: my-group
       topicName: test-topic
-      lagThreshold: 5 # Optional. How much the stream is lagging on the current consumer group
+      lagThreshold: '5' # Optional. How much the stream is lagging on the current consumer group
 ```
 
 #### Azure Storage Queues:
@@ -107,7 +107,7 @@ Example: [`examples/azurequeue_scaledobject.yaml`](https://github.com/kedacore/k
   - type: azure-queue
     metadata:
       queueName: functionsqueue
-      queueLength: 5 # Optional. Queue length target for HPA. Default: 5 messages
+      queueLength: '5' # Optional. Queue length target for HPA. Default: 5 messages
       connection: STORAGE_CONNECTIONSTRING_ENV_NAME
 ```
 
@@ -124,7 +124,7 @@ Example: [`examples/azureservicebus_scaledobject.yaml`](https://github.com/kedac
     metadata:
       queueName: functions-sbqueue
       connection: SERVICEBUS_CONNECTIONSTRING_ENV_NAME
-      queueLength: 5 # Optional. Subscription length target for HPA. Default: 5 messages
+      queueLength: '5' # Optional. Subscription length target for HPA. Default: 5 messages
 ```
 
 The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported.
@@ -141,7 +141,7 @@ Example: [`examples/azureservicebus_scaledobject.yaml`](https://github.com/kedac
       topicName: functions-sbtopic
       subscriptionName: sbtopic-sub1
       connection: SERVICEBUS_CONNECTIONSTRING_ENV_NAME
-      queueLength: 5 # Optional. Subscription length target for HPA. Default: 5 messages
+      queueLength: '5' # Optional. Subscription length target for HPA. Default: 5 messages
 ```
 
 The "connection" value is the name of the environment variable your deployment uses to get the connection string. Usually resolved from a `Secret V1` or a `ConfigMap V1` collections. `env` and `envFrom` are both supported.
