@@ -12,15 +12,15 @@ The following are the scalers that are supported today and those that are planne
 
 **Planned**
 * Azure Event Hubs [#14](https://github.com/kedacore/keda/issues/14)
-* Azure Storage Blobs
-* Azure Cosmos DB
+* Azure Storage Blobs [#154](https://github.com/kedacore/keda/issues/154)
+* Azure Cosmos DB 
 * Azure Monitor
 * Azure Durable Functions
 
 **Help wanted**
 * AWS SQS [#138](https://github.com/kedacore/keda/issues/138)
 * AWS Kinesis
-* Google Cloud Pub/Sub
+* Google Cloud Pub/Sub [#141](https://github.com/kedacore/keda/issues/141)
 * Kubernetes Events
 * MongoDB
 * CockroachDB
