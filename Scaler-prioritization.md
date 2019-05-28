@@ -15,7 +15,7 @@ The following are the scalers that are supported today and those that are planne
 * Azure IoT Hub [#214](https://github.com/kedacore/keda/issues/214)
 * Prometheus [#156](https://github.com/kedacore/keda/issues/156)
 * Azure Storage Blobs [#154](https://github.com/kedacore/keda/issues/154)
-* Azure Cosmos DB 
+* Azure Cosmos DB [#232](https://github.com/kedacore/keda/issues/232)
 * Azure Monitor
 * Azure Durable Functions
 
