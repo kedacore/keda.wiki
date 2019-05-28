@@ -25,6 +25,7 @@ spec:
 ```yaml
   scaleTargetRef:
     deploymentName: {deployment-name} # must be in the same namespace
+    containerName: azure-functions-container  #Optional. Default: deployment.spec.template.spec.containers[0]
 ```
 The name of the deployment this scaledObject is for. This is the deployment keda will scale up and setup an HPA for based on the triggers defined in `triggers:`. Make sure to include the deployment name in the label as well, otherwise the metrics provider will not be able to query the metrics for the scaled object and 1-n scale will be broken.
 
