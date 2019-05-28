@@ -8,7 +8,6 @@ The following are the scalers that are supported today and those that are planne
 * Azure Storage Queues
 * Azure Service Bus Queues
 * Azure Service Bus Topics
-* HTTP / Cloud Events (via side-by-side with Osiris / Knative / or other HTTP scale-to-zero components)
 
 **Planned**
 * Azure Event Hubs [#14](https://github.com/kedacore/keda/issues/14)
