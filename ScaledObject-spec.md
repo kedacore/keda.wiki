@@ -12,6 +12,7 @@ metadata:
 spec:
   scaleTargetRef:
     deploymentName: {deployment-name} # must be in the same namespace as the ScaledObject
+    containerName: azure-functions-container  #Optional. Default: deployment.spec.template.spec.containers[0]
   pollingInterval: 30  # Optional. Default: 30 seconds
   cooldownPeriod:  300 # Optional. Default: 300 seconds
   minReplicaCount: 0   # Optional. Default: 0
