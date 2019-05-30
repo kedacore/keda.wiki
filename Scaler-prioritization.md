@@ -20,6 +20,7 @@ The following are the scalers that are supported today and those that are planne
 
 **Help wanted**
 * AWS SQS [#138](https://github.com/kedacore/keda/issues/138)
+* Redis Cache (list) [#240](https://github.com/kedacore/keda/issues/240)
 * AWS Kinesis
 * Google Cloud Pub/Sub [#141](https://github.com/kedacore/keda/issues/141)
 * Kubernetes Events
