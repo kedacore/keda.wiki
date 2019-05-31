@@ -125,7 +125,7 @@ Example: [`examples/azureservicebus_scaledobject.yaml`](https://github.com/kedac
   - type: azure-servicebus
     metadata:
       queueName: functions-sbqueue
-      connection: SERVICEBUS_CONNECTIONSTRING_ENV_NAME
+      connection: SERVICEBUS_CONNECTIONSTRING_ENV_NAME # This must be a connection string for a queue itself, and not a namespace level (e.g. RootAccessPolicy) connection string [#215](https://github.com/kedacore/keda/issues/215)
       queueLength: '5' # Optional. Subscription length target for HPA. Default: 5 messages
 ```
 
