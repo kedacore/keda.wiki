@@ -96,7 +96,7 @@ Example: [`examples/kafka_scaledobject.yaml`](https://github.com/kedacore/keda/b
     metadata:
       brokerList: kafka.svc:9092
       consumerGroup: my-group
-      topicName: test-topic
+      topic: test-topic
       lagThreshold: '5' # Optional. How much the stream is lagging on the current consumer group
 ```
 
