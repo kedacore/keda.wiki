@@ -40,7 +40,8 @@ This is the current list. It is constantly expanding and the latest can be found
 ### Where can I get to the code for the Scalers?
 All scalers have their code [here](https://github.com/kedacore/keda/tree/master/pkg/scalers)
 
-### Is short polling intervals a problem? 
+### Is short polling intervals a problem?
+Polling interval really only impacts the time-to-activation (scaling from 0 to 1) but once scaled to one it's really up to the HPA which polls KEDA.
 
 ### How can I get involved?
 There are several ways to get involved.
