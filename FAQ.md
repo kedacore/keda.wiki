@@ -21,7 +21,6 @@ No, KEDA can scale up/down any container that you specify in your deployment. Th
 * Specific need for more control (GPU enabled compute clusters, more knobs and such)
 
 ### What are the Scalers/event sources that it can scale on available right now?
-
 This is the current list. It is constantly expanding and the latest can be found [here](https://github.com/kedacore/keda#event-sources-and-scalers)
 * AWS CloudWatch
 * AWS Simple Queue Service
@@ -35,9 +34,8 @@ This is the current list. It is constantly expanding and the latest can be found
 * RabbitMQ
 * Redis Lists
 
-* How do I add a new Scaler?
+### How do I add a new Scaler?
 [TODO]
 
-* Where can I get to the code for the Scalers?
-
+### Where can I get to the code for the Scalers?
 All scalers have their code [here](https://github.com/kedacore/keda/tree/master/pkg/scalers)
