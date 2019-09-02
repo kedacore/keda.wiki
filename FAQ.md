@@ -9,7 +9,8 @@ KEDA is designed to be run on any vanilla Kubernetes cluster. It uses a CRD and 
 
 
 * Does KEDA only work with Azure Functions?
-No, KEDA can scale up/down any container that you specify. There has however been work done in the Azure Function tooling to make it easy to install an Azure Function container.
+
+No, KEDA can scale up/down any container that you specify in your deployment. There has however been work done in the [Azure Function tooling](https://github.com/Azure/azure-functions-core-tools#getting-started-on-kubernetes) to make it easy to install an Azure Function container.
 
 * What are the scalers available right now?
 
