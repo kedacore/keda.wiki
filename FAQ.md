@@ -45,7 +45,7 @@ All scalers have their code [here](https://github.com/kedacore/keda/tree/master/
 ### How can I get involved?
 There are several ways to get involved.
 * Pick up an issue to work on.
-* We are always looking to add more scalers. These are some ideas of missing [scalers].(https://github.com/kedacore/keda/wiki/Scaler-prioritization)
+* We are always looking to add more scalers. These are some ideas of missing [scalers](https://github.com/kedacore/keda/wiki/Scaler-prioritization)
 * We are always looking for more samples, documentation etc.
 * Please join us in our weekly [standup](https://github.com/kedacore/keda#community-standup)
 
