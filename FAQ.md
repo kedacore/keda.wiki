@@ -41,3 +41,13 @@ This is the current list. It is constantly expanding and the latest can be found
 All scalers have their code [here](https://github.com/kedacore/keda/tree/master/pkg/scalers)
 
 ### Is short polling intervals a problem? 
+
+### How can I get involved?
+There are several ways to get involved.
+* Pick up an issue to work on.
+* We are always looking to add more scalers 
+* We are always looking for more samples, documentation etc.
+* Please join us in our weekly [standup](https://github.com/kedacore/keda#community-standup)
+
+### What does it cost?
+
