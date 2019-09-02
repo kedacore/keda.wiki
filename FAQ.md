@@ -19,17 +19,17 @@ No, KEDA can scale up/down any container that you specify in your deployment. Th
 * What are the Scalers/event sources that it can scale on available right now?
 
 This is the current list. It is constantly expanding and the latest can be found [here](https://github.com/kedacore/keda#event-sources-and-scalers)
-* AWS CloudWatch``
-* AWS Simple Queue Service``
-* Azure Event Hub``
-* Azure Service Bus Queues and Topics``
-* Azure Storage Queues``
-* GCP PubSub``
-* Kafka``
-* Liiklus``
-* Prometheus``
-* RabbitMQ``
-* Redis Lists``
+_* AWS CloudWatch_
+_* AWS Simple Queue Service_
+_* Azure Event Hub_
+_* Azure Service Bus Queues and Topics_
+_* Azure Storage Queues_
+_* GCP PubSub_
+_* Kafka_
+_* Liiklus_
+_* Prometheus_
+_* RabbitMQ_
+_* Redis Lists_
 
 * How do I add a new Scaler?
 [TODO]
