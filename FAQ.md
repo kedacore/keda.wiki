@@ -8,7 +8,7 @@ KEDA is designed to be run on any vanilla Kubernetes cluster. It uses a CRD and 
 
 * Does KEDA depend on any Azure service?
 
-No, KEDA is completely written using vanilla Kubernetes constructs and can run on any Kubernetes cluster whether in OpenShift, AKS, GKE, EKS or your own.
+No, KEDA only takes a dependency on vanilla Kubernetes constructs and can run on any Kubernetes cluster whether in OpenShift, AKS, GKE, EKS or your own.
 
 * Does KEDA only work with Azure Functions?
 
