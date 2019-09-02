@@ -50,4 +50,4 @@ There are several ways to get involved.
 * Please join us in our weekly [standup](https://github.com/kedacore/keda#community-standup)
 
 ### What does it cost?
-
+It is completely free :)
