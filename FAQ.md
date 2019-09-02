@@ -45,7 +45,7 @@ Polling interval really only impacts the time-to-activation (scaling from 0 to 1
 
 ### How can I get involved?
 There are several ways to get involved.
-* Pick up an issue to work on.
+* Pick up an issue to work on. A good place to start might be issues which are marked as [Help Wanted](https://github.com/kedacore/keda/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 * We are always looking to add more scalers. These are some ideas of missing [scalers](https://github.com/kedacore/keda/wiki/Scaler-prioritization)
 * We are always looking for more samples, documentation etc.
 * Please join us in our weekly [standup](https://github.com/kedacore/keda#community-standup)
