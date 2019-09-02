@@ -1,9 +1,10 @@
 * What is KEDA and why is it useful? 
+KEDA stands for Kubernetes Event Driven Auto-Scaler. It is built to be able to activate a Kubernetes deployment (i.e. no pods to a single pod) and subsequently to more pods based on events from various event sources.
+
+* What are the prerequisites for using KEDA?
 
 * Does KEDA only work with Azure Functions?
 No, KEDA can scale up/down any container that you specify. There has however been work done in the Azure Function tooling to make it easy to install an Azure Function container.
-
-* What are the prerequisites for using KEDA?
 
 * What are the scalers available right now?
 
