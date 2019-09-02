@@ -1,8 +1,8 @@
-* What is **KEDA** and why is it useful? 
+# * What is **KEDA** and why is it useful? 
 
 **KEDA** stands for **K**ubernetes **E**vent **D**riven **A**uto-Scaler. It is built to be able to activate a Kubernetes deployment (i.e. no pods to a single pod) and subsequently to more pods based on events from various event sources.
 
-* What are the prerequisites for using KEDA?
+# * What are the prerequisites for using KEDA?
 
 KEDA is designed to be run on any vanilla Kubernetes cluster. It uses a CRD and needs a Metric Server so you will have to use a Kubernetes version which supports these. Any Kubernetes cluster > 1.12 have been tested and should work.
 
@@ -15,6 +15,10 @@ No, KEDA only takes a dependency on vanilla Kubernetes constructs and can run on
 No, KEDA can scale up/down any container that you specify in your deployment. There has however been work done in the [Azure Function tooling](https://github.com/Azure/azure-functions-core-tools#getting-started-on-kubernetes) to make it easy to install an Azure Function container.
 
 * Why should we use KEDA if we are already use Azure Functions in Azure?
+Want to run functions on-premises (potentially in something like an 'intelligent edge' architecture)
+Want to run functions alongside other Kubernetes apps (maybe in a restricted network, app mesh, custom environment, etc.)
+Want to run functions outside of Azure (no vendor lockin)
+Specific need for more control (GPU enabled compute clusters, more knobs and such)
 
 * What are the Scalers/event sources that it can scale on available right now?
 
