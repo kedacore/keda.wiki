@@ -14,6 +14,8 @@ No, KEDA is completely written using vanilla Kubernetes constructs and can run o
 
 No, KEDA can scale up/down any container that you specify in your deployment. There has however been work done in the [Azure Function tooling](https://github.com/Azure/azure-functions-core-tools#getting-started-on-kubernetes) to make it easy to install an Azure Function container.
 
+* Why should we use KEDA if we are already use Azure Functions in Azure?
+
 * What are the Scalers/event sources that it can scale on available right now?
 
 This is the current list. It is constantly expanding and the latest can be found [here](https://github.com/kedacore/keda#event-sources-and-scalers)
