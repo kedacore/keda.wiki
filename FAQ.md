@@ -34,4 +34,5 @@ This is the current list. It is constantly expanding and the latest can be found
 [TODO]
 
 * Where can I get to the code for the Scalers?
+
 All scalers have their code [here](https://github.com/kedacore/keda/tree/master/pkg/scalers)
