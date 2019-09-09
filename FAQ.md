@@ -1,17 +1,13 @@
 ### What is **KEDA** and why is it useful? 
-
 **KEDA** stands for **K**ubernetes **E**vent **D**riven **A**uto-Scaler. It is built to be able to activate a Kubernetes deployment (i.e. no pods to a single pod) and subsequently to more pods based on events from various event sources.
 
 ### What are the prerequisites for using KEDA?
-
 KEDA is designed to be run on any vanilla Kubernetes cluster. It uses a CRD and needs a Metric Server so you will have to use a Kubernetes version which supports these. Any Kubernetes cluster > 1.12 have been tested and should work.
 
 ### Does KEDA depend on any Azure service?
-
 No, KEDA only takes a dependency on vanilla Kubernetes constructs and can run on any Kubernetes cluster whether in OpenShift, AKS, GKE, EKS or your own.
 
 ### Does KEDA only work with Azure Functions?
-
 No, KEDA can scale up/down any container that you specify in your deployment. There has however been work done in the [Azure Function tooling](https://github.com/Azure/azure-functions-core-tools#getting-started-on-kubernetes) to make it easy to install an Azure Function container.
 
 ### Why should we use KEDA if we are already use Azure Functions in Azure?
@@ -49,6 +45,12 @@ There are several ways to get involved.
 * We are always looking to add more scalers. These are some ideas of missing [scalers](https://github.com/kedacore/keda/wiki/Scaler-prioritization)
 * We are always looking for more samples, documentation etc.
 * Please join us in our weekly [standup](https://github.com/kedacore/keda#community-standup)
+
+### Can KEDA be used in production?
+As of September 2019 KEDA is still in beta and hence it is not suggested to use in production. We are fast approaching a 1.0 release and then you should be able to use it in production. 
+
+### Is there an ETA for KEDA release 1.0?
+Currently we are targeting the end of this year if not earlier for KEDA 1.0 release.
 
 ### What does it cost?
 It is completely free.
