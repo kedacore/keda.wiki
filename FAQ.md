@@ -16,6 +16,9 @@ No, KEDA can scale up/down any container that you specify in your deployment. Th
 * Want to run functions outside of Azure (no vendor lockin)
 * Specific need for more control (GPU enabled compute clusters, more knobs and such)
 
+### Can I scale my Http triggered Azure Function on Kubernetes with KEDA? 
+Yes we currently enable this through [Osiris](https://github.com/deislabs/osiris). It is integrated in the Azure Functions tooling i.e. through the Core tools. We are working on making significant investment in this scenario going forward. Stay tuned!   
+
 ### What are the Scalers/event sources that it can scale on available right now?
 This is the current list. It is constantly expanding and the latest can be found [here](https://github.com/kedacore/keda#event-sources-and-scalers)
 * AWS CloudWatch
@@ -50,7 +53,7 @@ There are several ways to get involved.
 As of September 2019 KEDA is still in beta and hence it is not suggested to use in production. We are fast approaching a 1.0 release and then you should be able to use it in production. 
 
 ### Is there an ETA for KEDA release 1.0?
-Currently we are targeting the end of this year if not earlier for KEDA 1.0 release.
+Currently we are targeting the end of this year if not earlier for a KEDA 1.0 release.
 
 ### What does it cost?
-It is completely free.
+There is no charge for using KEDA itself.
