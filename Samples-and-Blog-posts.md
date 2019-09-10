@@ -1,5 +1,3 @@
-# Samples and Blog posts
-
 ## Samples
 
 * [RabbitMQ consumed by Go container](https://github.com/kedacore/sample-go-rabbitmq)
