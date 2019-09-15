@@ -53,7 +53,7 @@ There are several ways to get involved.
 As of September 2019 KEDA is still in beta and hence it is not suggested to use in production. We are fast approaching a 1.0 release and then you should be able to use it in production. 
 
 ### Is there an ETA for KEDA release 1.0?
-Currently we are targeting the end of this year if not earlier for a KEDA 1.0 release.
+Currently we are targeting the end of 2019 if not earlier for a KEDA 1.0 release.
 
 ### What does it cost?
 There is no charge for using KEDA itself.
