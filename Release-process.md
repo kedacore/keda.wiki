@@ -3,13 +3,28 @@ The release process of a new version of KEDA involves the following:
 **1). Deploy the new KEDA images to dockerhub**
 
 Look at the last released version in the releases page: https://github.com/kedacore/keda/releases
-
 For example: currently it is 1.1.0
 The next version will thus be 1.2.0 
 
-The dockerhub repo with all the different images can be seen here: 
-https://hub.docker.com/r/kedacore/keda/tags
+The dockerhub repo with all the different images can be seen here: https://hub.docker.com/r/kedacore/keda/tags
 
+Creating a new release in the the releases page (https://github.com/kedacore/keda/release) will trigger a GitHub workflow which will create a new image with the latest code and tagged with the next version (in this example 1.2.0) and also change the latest tag to point to this image as well. 
+
+**2). Update Helm Charts**
+
+a). Update the version here:  https://github.com/kedacore/charts/blob/master/keda/values.yaml 
+b). Update the path here to point to the right docker images which we were updated in 1). https://github.com/kedacore/charts/blob/master/keda/values.yaml
+- The places to update are keda: and me
+
+
+
+Run the commands here: 
+https://github.com/kedacore/charts
+
+CoreTools
+
+https://github.com/Azure/azure-functions-core-tools/blob/dev/src/Azure.Functions.Cli/StaticResources/keda.yaml
+[Search for 1.1.0 etc. and replace it]
 
 
  
