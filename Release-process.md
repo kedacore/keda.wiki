@@ -12,17 +12,19 @@ Creating a new release in the the releases page (https://github.com/kedacore/ked
 
 **2). Update Helm Charts**
 
-a). Update the version here:  https://github.com/kedacore/charts/blob/master/keda/values.yaml 
-b). Update the path here to point to the right docker images which we were updated in 1). https://github.com/kedacore/charts/blob/master/keda/values.yaml
-- The places to update are keda: and me
+a). Update the version and appVersion here:  https://github.com/kedacore/charts/blob/master/keda/Chart.yaml 
+b). In the image section update the keda and metricsAdapter to point to the docker images from step 1 https://github.com/kedacore/charts/blob/master/keda/values.yaml
 
+Then run the commands here: https://github.com/kedacore/charts
 
+**3). Update the operator YAML**
 
-Run the commands here: 
-https://github.com/kedacore/charts
+Update the two sections in the yaml here related to images in this yml
+https://github.com/kedacore/keda/blob/master/deploy/operator.yaml
 
-CoreTools
+-- To deploy KEDA through Azure Functions Core Tools --
 
+Update the following file: 
 https://github.com/Azure/azure-functions-core-tools/blob/dev/src/Azure.Functions.Cli/StaticResources/keda.yaml
 [Search for 1.1.0 etc. and replace it]
 
