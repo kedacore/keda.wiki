@@ -1,1 +1,0 @@
-Moved https://github.com/kedacore/keda/tree/master/spec
